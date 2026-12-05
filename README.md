@@ -23,6 +23,29 @@ For every card:
 
 The board is [Agentic AI Platform – Roadmap](https://github.com/users/ahsumon85/projects/3). Work the cards in order. Every card starts in Todo.
 
+### 90-day plan
+
+The work is split into 90 daily cards, one focused 2–4 hour task per day, from 2026-12-06 (Day 1) to 2027-03-05 (Day 90). Each daily card is a sub-issue of its parent card above and lives on the [project board](https://github.com/users/ahsumon85/projects/3), with start and target dates set. Milestones: Month 1 – Foundation (due 2027-01-04), Month 2 – Selling features (due 2027-02-03), Month 3 – Safe, tested, live (due 2027-03-05).
+
+| Month | Dates | Days | Parent card |
+| --- | --- | --- | --- |
+| 1 | Dec 6 – Dec 9 | 1–4 | #1 Constitution & product spec |
+| 1 | Dec 10 – Dec 15 | 5–10 | #2 Project skeleton |
+| 1 | Dec 16 – Dec 22 | 11–17 | #3 LLM provider layer |
+| 1 | Dec 23 – Jan 4 | 18–30 | #4 Agent loop (days 26–30 are the buffer: tests, refactor, docs, retro, demo) |
+| 2 | Jan 5 – Jan 11 | 31–37 | #5 Product catalog & FAQ (RAG) |
+| 2 | Jan 12 – Jan 17 | 38–43 | #6 Product search, stock & price |
+| 2 | Jan 18 – Jan 25 | 44–51 | #7 Order-taking with confirmation |
+| 2 | Jan 26 – Jan 31 | 52–57 | #8 Order status & customer memory |
+| 3 | Feb 1 – Feb 7 | 58–64 | #9 Bangla & English |
+| 3 | Feb 8 – Feb 12 | 65–69 | #10 Human handoff |
+| 3 | Feb 13 – Feb 17 | 70–74 | #11 Guardrails & cost caps |
+| 3 | Feb 18 – Feb 22 | 75–79 | #12 Evals in CI |
+| 3 | Feb 23 – Feb 28 | 80–85 | #13 Facebook Messenger |
+| 3 | Mar 1 – Mar 5 | 86–90 | #14 Seller dashboard & deploy (day 90: deploy, demo video, portfolio write-up) |
+
+Daily cards are labelled `daily` and titled `Day NN: ...`. Work them in order.
+
 ### Phase 1 — Foundations
 
 - [#1 — Card 01: Constitution and product spec (docs only)](https://github.com/ahsumon85/agentic-ai-platform/issues/1)
