@@ -21,14 +21,14 @@ A task is done when its outputs exist on the card's branch, they match the const
 
 **Done when:** the three files are on the branch and in an open PR; no application source code is in the diff.
 
-### Day 02 — Review the constitution rules ([#16](https://github.com/ahsumon85/agentic-ai-platform/issues/16))
+### Day 02 — Draft the constitution rules ([#16](https://github.com/ahsumon85/agentic-ai-platform/issues/16))
 
-- [ ] Read `spec.md` as a new contributor.
-- [ ] Confirm every rule is one short, testable sentence.
-- [ ] Confirm each rule names the later card that enforces it.
-- [ ] Tighten wording if "human confirmation", "do not invent stock", language, handoff, or no-secrets could be misread.
+- [x] Rewrite each rule in `spec.md` as one short, testable sentence with a stable ID (C1–C25) and a "How it is checked" column.
+- [x] Add the "How we build" rules: one card, one PR, tests green before merge, no live services in CI.
+- [x] Name the daily cards that enforce each rule.
+- [x] Read the draft as a new contributor and add a Terms list for words that could be misread (seller action, tool result, draft order, handed off, Banglish).
 
-**Done when:** the constitution states those rules clearly and every rule names an enforcing card.
+**Done when:** the constitution states the human-confirmation, no-invention, language, handoff, and no-secrets rules, and every rule names the card that enforces it.
 
 ### Day 03 — Review the product spec ([#17](https://github.com/ahsumon85/agentic-ai-platform/issues/17))
 
@@ -81,17 +81,18 @@ Work these in order after parent #1 is merged. The first day of each parent card
 
 ## Traceability
 
-| Constitution rule | First enforcing cards |
+The full rule-to-card mapping lives in the Constitution tables in `spec.md`. Summary by parent card:
+
+| Constitution rules | Parent cards |
 | --- | --- |
-| Spec first; one card, one PR; definition of done | Every card |
-| Test-first; no live APIs in CI | #2, #12 |
-| Grounded answers; no invented stock/price/policy | #5, #6, #12 |
-| No stock or price without a tool | #6 |
-| Human confirmation for orders and money | #7 |
-| Handoff when unsure or upset | #10 |
-| Bangla and English quality | #9 |
-| Privacy of customer data | #8, #11, #14 |
-| No secrets in the repo or CI | #2, #3, #13 |
-| Simplicity | Every card |
-| Observability | #4, #11 |
-| Guardrails and cost caps | #11 |
+| C1 spec first, C2 one card one PR, C6 definition of done, C7 simplicity | Every card |
+| C3 CI green before merge, C4 test-first, C5 no live services in tests | #2, #3, #12 |
+| C8–C9 grounded answers, "don't know" on empty retrieval | #5, #10, #12 |
+| C10 no price or stock without a tool | #6, #12 |
+| C11–C14 draft only, seller confirmation, stock on confirm, no money tools | #7, #14 |
+| C15–C16 handoff and stop while handed off | #10, #13 |
+| C17–C18 reply language, bilingual templates and evals | #9, #12 |
+| C19–C20 no secrets in repo, logs, or CI | #2, #3, #11, #13 |
+| C21–C22 data minimisation, own orders only | #5, #8, #13 |
+| C23–C24 guardrails, rate limit, step limit, cost cap | #4, #11, #12 |
+| C25 observability | #4, #11 |
