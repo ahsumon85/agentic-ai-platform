@@ -203,14 +203,14 @@ Success is observable behavior on a conversation turn, not a marketing claim. A 
 
 ## Acceptance criteria
 
-- [ ] `specs/001-constitution/spec.md`, `plan.md`, and `tasks.md` exist in the repository.
-- [ ] The constitution states the human-confirmation, no-invention, language, handoff, no-secrets, privacy, simplicity, observability, and one-card-one-PR rules.
-- [ ] Each constitution rule is one short testable sentence with a stated check, and names the daily cards that enforce it.
-- [ ] The product spec names the seller, the customer, the five core jobs, the channels (chat API first, Messenger later), and observable success.
-- [ ] `tasks.md` maps remaining work to the 90 daily cards.
-- [ ] No application source code is added in this pull request.
+- [x] `specs/001-constitution/spec.md`, `plan.md`, and `tasks.md` exist in the repository.
+- [x] The constitution states the human-confirmation, no-invention, language, handoff, no-secrets, privacy, simplicity, observability, and one-card-one-PR rules.
+- [x] Each constitution rule is one short testable sentence with a stated check, and names the daily cards that enforce it.
+- [x] The product spec names the seller, the customer, the five core jobs, the channels (chat API first, Messenger later), and observable success.
+- [x] `tasks.md` maps remaining work to the 90 daily cards.
+- [x] No application source code is added in this pull request.
 
-The README link to these files is intentionally left to [Day 04](https://github.com/ahsumon85/agentic-ai-platform/issues/18).
+The README links to these files ([Day 04](https://github.com/ahsumon85/agentic-ai-platform/issues/18)).
 
 ## Tests
 
