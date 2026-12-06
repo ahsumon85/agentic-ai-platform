@@ -19,6 +19,14 @@ For every card:
 5. **Test** — automated tests must pass (no real API keys in CI). Follow the card’s manual test steps.
 6. **Merge** — merge only after review and tests pass. Then pick the next card.
 
+## Specs and constitution
+
+Every topic starts with a written spec. The first one is [`specs/001-constitution/`](specs/001-constitution/):
+
+- [`spec.md`](specs/001-constitution/spec.md) — the constitution (rules C1–C25 that every card must follow) and the [product spec](specs/001-constitution/spec.md#product-spec) (users, core jobs, channels, success).
+- [`plan.md`](specs/001-constitution/plan.md) — how the rules are applied: layout, branching, CI, and the intended system design.
+- [`tasks.md`](specs/001-constitution/tasks.md) — the checklist that maps the work to the 90 daily cards.
+
 ## Roadmap
 
 The board is [Agentic AI Platform – Roadmap](https://github.com/users/ahsumon85/projects/3). Work the cards in order. Every card starts in Todo.

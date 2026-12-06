@@ -40,9 +40,9 @@ A task is done when its outputs exist on the card's branch, they match the const
 
 ### Day 04 — README, review, merge ([#18](https://github.com/ahsumon85/agentic-ai-platform/issues/18))
 
-- [ ] Add a short Specs / Constitution note to the root README that links these files. Do not rewrite the whole README.
-- [ ] Recheck that the PR contains no application code.
-- [ ] Read the full diff, merge to `main`, and tick parent #1 acceptance criteria.
+- [x] Add a short Specs / Constitution note to the root README that links these files. Do not rewrite the whole README.
+- [x] Recheck that the PR contains no application code.
+- [x] Read the full diff, merge to `main`, and tick parent #1 acceptance criteria.
 
 **Done when:** the README links to the constitution and product spec; parent #1 is complete.
 
