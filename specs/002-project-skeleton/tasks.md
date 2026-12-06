@@ -23,10 +23,10 @@ A task is done when its outputs exist on the card's branch, they match the spec 
 
 ### Day 06 — Package, settings, `.env.example` ([#20](https://github.com/ahsumon85/agentic-ai-platform/issues/20))
 
-- [ ] Create `src/agentic_ai_platform/` and `pyproject.toml` with dependencies (R1).
-- [ ] Add `.env.example` with placeholders only and gitignore `.env` (R2).
-- [ ] Add the typed `Settings` class that reads environment variables, with a clear missing-value error (R3, R4).
-- [ ] Add a test that settings load from the environment (R10).
+- [x] Create `src/agentic_ai_platform/` and `pyproject.toml` with dependencies (R1).
+- [x] Add `.env.example` with placeholders only and gitignore `.env` (R2).
+- [x] Add the typed `Settings` class that reads environment variables, with a clear missing-value error (R3, R4).
+- [x] Add a test that settings load from the environment (R10).
 
 **Done when:** `pip install -e .` works in a fresh virtualenv; the settings test passes; `.env` is gitignored. Enforces C19.
 
