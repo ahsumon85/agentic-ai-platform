@@ -32,10 +32,10 @@ A task is done when its outputs exist on the card's branch, they match the spec 
 
 ### Day 07 — App and `GET /health` ([#21](https://github.com/ahsumon85/agentic-ai-platform/issues/21))
 
-- [ ] Add the app factory and entrypoint (R6).
-- [ ] Add `GET /health` returning `status` and `version` as JSON (R7, R8).
-- [ ] Add a pytest using the FastAPI test client (R10).
-- [ ] Run the dev server and open `/health`.
+- [x] Add the app factory and entrypoint (R6).
+- [x] Add `GET /health` returning `status` and `version` as JSON (R7, R8).
+- [x] Add a pytest using the FastAPI test client (R10).
+- [x] Run the dev server and open `/health`.
 
 **Done when:** `GET /health` returns 200 with a JSON body and the health test passes. Enforces C4.
 
