@@ -32,9 +32,9 @@ A task is done when its outputs exist on the card's branch, they match the const
 
 ### Day 03 — Review the product spec ([#17](https://github.com/ahsumon85/agentic-ai-platform/issues/17))
 
-- [ ] Confirm the two users (seller and customer) are explicit.
-- [ ] Confirm the five core jobs, channels (chat API first, Messenger later), and observable success criteria.
-- [ ] Adjust the product spec if a later implementer would still have to guess.
+- [x] Confirm the two users (seller and customer) are explicit.
+- [x] Confirm the five core jobs, channels (chat API first, Messenger later), and observable success criteria.
+- [x] Adjust the product spec if a later implementer would still have to guess.
 
 **Done when:** `specs/001-constitution/` names the seller, the customer, every core job, and success as observable behavior.
 

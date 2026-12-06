@@ -88,36 +88,92 @@ Version 1 serves exactly one seller and one Facebook Page; there is no tenant id
 
 ## Product spec
 
+This section is what later cards implement. It must stay consistent with constitution rules C1–C25. If a line here and a constitution rule disagree, the constitution wins.
+
 ### Users
 
-- **Seller (admin).** A Bangladesh-based small f-commerce seller. They own the catalog and FAQ, confirm or reject draft orders, check order status, take over a conversation after a handoff, and later use a simple dashboard.
-- **Customer.** A person talking to the shop — first through a chat API, later through the Facebook Page's Messenger. They ask about products, prices, and stock, place orders, and check status. They may write in Bangla, English, or a mix.
+There are exactly two users in version 1.
+
+- **Seller (admin).** The one Bangladesh-based small f-commerce shop owner who runs the Facebook Page. Version 1 serves this one seller and this one Page (see Scope of version 1). The seller:
+  - owns the catalog and FAQ the agent may quote;
+  - is the only person who can confirm or reject a draft order (C12) or resume the agent after a handoff (C16);
+  - reviews pending drafts and handed-off conversations, first through seller APIs and later through a small dashboard ([Card 14](https://github.com/ahsumon85/agentic-ai-platform/issues/14));
+  - remains the authority on orders, money, and any policy exception.
+  A seller action is an authenticated request made by this person. Nothing the agent or a customer sends counts as a seller action.
+
+- **Customer (Facebook Page customer).** Anyone who messages the shop — first through the chat API, later through the Page's Messenger. The customer:
+  - asks about products, prices, stock, and shop policy;
+  - places an order and later asks for the status of their own order (C22);
+  - may write in Bangla, English, or Banglish (C17).
+  The customer cannot confirm an order, change a price, or see another customer's orders. The app stores only their name, phone, address, language, and order history (C21).
 
 ### Core jobs
 
-1. **Answer product and FAQ questions** from the seller's catalog and FAQ only.
-2. **Look up stock and price** in BDT through tools, never by inventing a number.
-3. **Take an order** as a draft, then wait for the seller to confirm or reject it.
-4. **Report order status** for the customer's own order.
-5. **Hand off to the seller** when the agent should not decide on its own.
+The agent does these five jobs and no others on its own.
+
+1. **Answer product and FAQ questions** ([Card 05](https://github.com/ahsumon85/agentic-ai-platform/issues/5)).
+   - The agent answers only from the seller's catalog and FAQ.
+   - Every product, policy, delivery, or discount fact in the reply comes from a tool result in the same turn (C8).
+   - If nothing passes the retrieval threshold, the agent says it does not know or hands off, and states no product facts (C9).
+   - Replies are polite. The agent does not invent, guess, or pad a gap with a similar product.
+
+2. **Look up stock and price** ([Card 06](https://github.com/ahsumon85/agentic-ai-platform/issues/6)).
+   - Price and stock come only from a stock/price tool in the same turn, in BDT (৳) (C10).
+   - The agent never invents, rounds up, or quotes a remembered figure from an earlier turn.
+   - If the tool returns no row, the agent says the item is not available to quote or hands off.
+
+3. **Take an order with human confirmation** ([Card 07](https://github.com/ahsumon85/agentic-ai-platform/issues/7)).
+   - The agent may collect item, quantity, and delivery details and create a draft order in `pending` status only (C11).
+   - It then tells the customer the draft is waiting for the seller, notifies the seller, and waits.
+   - Only a seller action moves the order to `confirmed` or `rejected` (C12).
+   - Stock decrements only on confirm, and confirming twice decrements once (C13).
+   - The agent has no tool that changes, cancels, refunds, or takes payment (C14).
+
+4. **Report order status** ([Card 08](https://github.com/ahsumon85/agentic-ai-platform/issues/8)).
+   - The agent reports status (for example `pending`, `confirmed`, `rejected`) only for the asking customer's own orders (C22).
+   - Asking for another customer's order id returns not found, with no hint that the order exists.
+   - Status comes from an order tool in the same turn, not from the model's memory.
+
+5. **Hand off to the seller** ([Card 10](https://github.com/ahsumon85/agentic-ai-platform/issues/10)).
+   - The conversation is handed off when the agent is unsure, the request is out of scope, the customer is upset, or the customer asks for a person (C15).
+   - After a handoff the agent runs no state-changing tool until the seller resumes the conversation (C16).
+   - A clean handoff tells the customer that the seller will take over, records the handed-off state, and leaves the seller a way to see and resume the thread.
 
 ### Channels
 
-- **Now (later foundation cards):** an HTTP chat API (for example `POST /chat`) that a developer or the seller can exercise locally.
-- **Later:** Facebook Messenger via a webhook ([Card 13](https://github.com/ahsumon85/agentic-ai-platform/issues/13)).
-- **Seller tools:** confirmation and handoff APIs, then a small admin dashboard ([Card 14](https://github.com/ahsumon85/agentic-ai-platform/issues/14)).
+- **First:** an HTTP chat API (for example `POST /chat`) that a developer or the seller can exercise locally. Foundation and selling-feature cards land against this API.
+- **Later:** Facebook Messenger via a verified webhook and Send API ([Card 13](https://github.com/ahsumon85/agentic-ai-platform/issues/13)). Messenger is how Page customers will write in production.
+- **Seller tools:** confirmation, reject, handoff-list, and resume APIs, then a small admin dashboard ([Card 14](https://github.com/ahsumon85/agentic-ai-platform/issues/14)).
 
-The agent core must stay channel-agnostic: Messenger is an adapter, not the brain.
+The agent core stays channel-agnostic: the same jobs, rules, and success checks apply on every channel. Messenger is an adapter, not the brain. WhatsApp, Instagram, and phone are out of scope for version 1.
 
 ### Success
 
-Success is observable behavior, not a marketing claim:
+Success is observable behavior on a conversation turn, not a marketing claim. A turn succeeds when **either** (A) or (B) is true, and the checks under "Always" also hold.
 
-- A typical product question gets a correct, polite reply grounded in the catalog or FAQ, in the customer's language.
-- If stock or price is stated, a test can show it came from a tool result.
-- A draft order stays pending until the seller confirms; no confirm path exists that skips the seller.
-- When the agent is unsure or the customer is upset, the conversation is handed off and state-changing tools stop.
-- The default test path runs without real paid APIs or real Facebook calls.
+**A. A correct, polite, catalog-grounded answer in the customer's language**
+
+| Check | Observable behavior |
+| --- | --- |
+| Correct | Every product, policy, stock, or price fact in the reply matches a tool result from the same turn (C8, C10). A reviewer can point at the tool output that justifies each figure. |
+| Polite | The reply is courteous and helpful. It does not argue, shame, or dismiss the customer. When the agent cannot help, it says so clearly or hands off. |
+| Catalog-grounded | The reply uses only the seller's catalog and FAQ. On empty retrieval the agent says it does not know or hands off, and invents no stand-in product (C9). |
+| Customer's language | The reply is in the language of the customer's latest message: Bangla, English, or Banglish as spec 009 defines (C17). |
+
+**B. A clean handoff**
+
+| Check | Observable behavior |
+| --- | --- |
+| Trigger | One of the C15 triggers is met (unsure, out of scope, upset, or a request for a person). |
+| State | The conversation is marked handed off. |
+| Customer | The customer is told, in their language, that the seller will take over. |
+| Tools stop | No state-changing tool runs after the handoff until the seller resumes (C16). |
+| Seller | The seller can list the handoff and resume the agent through the seller API (later the dashboard). |
+
+**Always**
+
+- A draft order stays `pending` until the seller confirms or rejects it; no path confirms an order without a seller action (C11, C12).
+- The default test path runs without real paid APIs or real Facebook calls (C5).
 
 ### Product requirements
 
