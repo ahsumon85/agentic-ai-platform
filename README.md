@@ -83,6 +83,65 @@ Daily cards are labelled `daily` and titled `Day NN: ...`. Work them in order.
 - [#13 — Card 13: Facebook Messenger webhook integration](https://github.com/ahsumon85/agentic-ai-platform/issues/13)
 - [#14 — Card 14: Seller admin dashboard and deploy](https://github.com/ahsumon85/agentic-ai-platform/issues/14)
 
+## Run locally
+
+You need Python 3.12 or newer. No API keys or other secrets are required: the skeleton starts, tests, and builds with the placeholder values in [`.env.example`](.env.example).
+
+### Option 1: virtualenv
+
+```bash
+git clone https://github.com/ahsumon85/agentic-ai-platform.git
+cd agentic-ai-platform
+
+python3.12 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+
+cp .env.example .env               # optional; .env is gitignored
+set -a; source .env; set +a        # export APP_ENV and the other settings
+
+uvicorn agentic_ai_platform.main:app --reload
+```
+
+Then open <http://localhost:8000/health>. It returns:
+
+```json
+{"status": "ok", "version": "0.1.0"}
+```
+
+The interactive API docs are at <http://localhost:8000/docs>.
+
+`APP_ENV` is required (one of `local`, `test`, `production`). If it is missing, the app fails at startup with an error that names the setting. If you skip the `.env` step, run `APP_ENV=local uvicorn agentic_ai_platform.main:app --reload` instead.
+
+Run the same checks that CI runs:
+
+```bash
+ruff check .
+ruff format --check .
+pytest
+```
+
+### Option 2: Docker
+
+With Docker and Docker Compose installed:
+
+```bash
+docker compose up --build
+```
+
+`docker-compose.yml` loads the values from `.env.example`, so this works on a fresh clone without a `.env` file. Open <http://localhost:8000/health> again, then stop with `Ctrl+C` and `docker compose down`.
+
+To use the image without Compose:
+
+```bash
+docker build -t agentic-ai-platform .
+docker run --rm -p 8000:8000 --env-file .env.example agentic-ai-platform
+```
+
+### Devcontainer (VS Code / GitHub Codespaces)
+
+[`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json) opens the project in a Python 3.12 container with the same toolchain. In VS Code, run **Dev Containers: Reopen in Container**, or create a Codespace from the repository on GitHub. The setup installs the project with its dev dependencies (`pip install -e ".[dev]"`), adds the Python and Ruff extensions, and forwards port 8000. After it opens, run the checks above (`ruff check .`, `ruff format --check .`, `pytest`) and start the server as in Option 1.
+
 ## License
 
 [MIT](LICENSE) © 2026 Ahasan Habib
