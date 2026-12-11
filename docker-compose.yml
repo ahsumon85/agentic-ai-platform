@@ -1,0 +1,9 @@
+# Start the API with: docker compose up --build
+# Values come from .env.example (placeholders only, no secrets).
+services:
+  api:
+    build: .
+    ports:
+      - "${APP_PORT:-8000}:${APP_PORT:-8000}"
+    env_file:
+      - .env.example
