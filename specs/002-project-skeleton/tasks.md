@@ -41,9 +41,9 @@ A task is done when its outputs exist on the card's branch, they match the spec 
 
 ### Day 08 — Ruff and CI ([#22](https://github.com/ahsumon85/agentic-ai-platform/issues/22))
 
-- [ ] Add Ruff settings to `pyproject.toml` (R9).
-- [ ] Add `.github/workflows/ci.yml` running `ruff check`, `ruff format --check`, and `pytest` (R11).
-- [ ] Push, watch the first CI run, and fix what it finds.
+- [x] Add Ruff settings to `pyproject.toml` (R9).
+- [x] Add `.github/workflows/ci.yml` running `ruff check`, `ruff format --check`, and `pytest` (R11).
+- [x] Push, watch the first CI run, and fix what it finds.
 
 **Done when:** CI is green on the branch and the workflow uses no secrets. Enforces C3, C5, C19.
 
