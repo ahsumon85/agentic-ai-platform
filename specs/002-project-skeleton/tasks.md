@@ -58,10 +58,10 @@ A task is done when its outputs exist on the card's branch, they match the spec 
 
 ### Day 10 — README, full test run, merge ([#24](https://github.com/ahsumon85/agentic-ai-platform/issues/24))
 
-- [ ] Run `ruff check`, `ruff format --check`, and `pytest` with no API keys.
-- [ ] Walk through the manual steps in parent #2.
-- [ ] Add the "Run locally" section to the README (venv and Docker) (R15).
-- [ ] Tick every acceptance criterion on parent #2 that now passes.
+- [x] Run `ruff check`, `ruff format --check`, and `pytest` with no API keys.
+- [x] Walk through the manual steps in parent #2.
+- [x] Add the "Run locally" section to the README (venv and Docker) (R15).
+- [x] Tick every acceptance criterion on parent #2 that now passes.
 - [ ] Open the PR, read the diff, wait for CI, then merge with a normal merge and delete the branch.
 
 **Done when:** all acceptance criteria on parent #2 are ticked and the PR is merged to `main` with CI green. Enforces C2, C6.

@@ -67,14 +67,14 @@ Create the empty, runnable project skeleton that every later card builds on: a P
 
 ## Acceptance criteria
 
-- [ ] `GET /health` returns HTTP 200 with a JSON body containing `status` and `version`.
-- [ ] `ruff check` and `ruff format --check` pass in CI.
-- [ ] pytest has at least one test for `/health`, and CI runs it.
-- [ ] The app starts with Docker using `.env.example` values and no real secrets.
-- [ ] `.devcontainer` is present and documented.
-- [ ] The README explains how to run the app locally.
-- [ ] CI and `.env.example` need no `OPENAI_API_KEY`, `GEMINI_API_KEY`, or Facebook token.
-- [ ] No agent, tool, LLM, or Facebook code is added.
+- [x] `GET /health` returns HTTP 200 with a JSON body containing `status` and `version`.
+- [x] `ruff check` and `ruff format --check` pass in CI.
+- [x] pytest has at least one test for `/health`, and CI runs it.
+- [x] The app starts with Docker using `.env.example` values and no real secrets.
+- [x] `.devcontainer` is present and documented.
+- [x] The README explains how to run the app locally.
+- [x] CI and `.env.example` need no `OPENAI_API_KEY`, `GEMINI_API_KEY`, or Facebook token.
+- [x] No agent, tool, LLM, or Facebook code is added.
 
 ## Tests
 
