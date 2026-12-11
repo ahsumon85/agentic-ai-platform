@@ -49,10 +49,10 @@ A task is done when its outputs exist on the card's branch, they match the spec 
 
 ### Day 09 — Docker and devcontainer ([#23](https://github.com/ahsumon85/agentic-ai-platform/issues/23))
 
-- [ ] Write the `Dockerfile` (R13).
-- [ ] Add `docker-compose.yml` that loads `.env.example` values (R13).
-- [ ] Add `.devcontainer/devcontainer.json` with the Python toolchain (R14).
-- [ ] Build the image and request `/health` from the container.
+- [x] Write the `Dockerfile` (R13).
+- [x] Add `docker-compose.yml` that loads `.env.example` values (R13).
+- [x] Add `.devcontainer/devcontainer.json` with the Python toolchain (R14).
+- [x] Build the image and request `/health` from the container.
 
 **Done when:** `docker compose up` serves `/health`; the devcontainer opens and can run the tests.
 
