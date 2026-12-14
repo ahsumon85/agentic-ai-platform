@@ -23,10 +23,10 @@ A task is done when its outputs exist on the card's branch, they match the spec 
 
 ### Day 12 — Provider interface and message/response types ([#26](https://github.com/ahsumon85/agentic-ai-platform/issues/26))
 
-- [ ] Define message types (system, user, assistant) and a response type with text, model, and token usage (R1, R2).
-- [ ] Define an abstract provider with a chat method (R3).
-- [ ] Define error types: missing key, timeout, vendor error (R5).
-- [ ] Add type-level unit tests.
+- [x] Define message types (system, user, assistant) and a response type with text, model, and token usage (R1, R2).
+- [x] Define an abstract provider with a chat method (R3).
+- [x] Define error types: missing key, timeout, vendor error (R5).
+- [x] Add type-level unit tests.
 
 **Done when:** the interface and types are importable with no vendor SDK installed (R4); error types exist and are documented.
 
